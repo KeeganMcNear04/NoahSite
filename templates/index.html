@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Placeholder</title>
+   <link href="{{ url_for('static', filename='styles/indexstyle.css')}} " rel ="stylesheet" />
+</head>
+<body>
+   <div class="topnav">
+      <a href="{{ url_for('index') }}" class="{{ 'active' if request.path == '/' }}">Home</a>
+      <a href="{{ url_for('originalgallery') }}" class="{{ 'active' if request.path == '/originalgallery' }}">Original Gallery</a>
+      <a href="{{ url_for('printgallery') }}" class="{{ 'active' if request.path == '/printgallery' }}">Print Gallery</a>
+      <a href="{{ url_for('calendar') }}" class="{{ 'active' if request.path == '/calendar' }}">My Availibility</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'active' if request.path == '/contact' }}">Contact</a>
+    </div>
+   <body>
+    {% for imgset in imagenames %}
+      <div class="scroll-container">
+      {% for img in imgset %}
+         <img src="{{ url_for('static', filename=foldername + img) }}" alt="{{ img }}">
+      {% endfor %}
+      </div>
+    {% endfor %}
+</body>
+</html>

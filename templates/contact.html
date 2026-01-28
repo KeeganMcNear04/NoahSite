@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Conact Us</title>
+   <link href="{{ url_for('static', filename='styles/contactstyle.css')}} " rel ="stylesheet" />
+</head>
+   <div class="topnav">
+      <a href="{{ url_for('index') }}" class="{{ 'active' if request.path == '/' }}">Home</a>
+      <a href="{{ url_for('originalgallery') }}" class="{{ 'active' if request.path == '/originalgallery' }}">Original Gallery</a>
+      <a href="{{ url_for('printgallery') }}" class="{{ 'active' if request.path == '/printgallery' }}">Print Gallery</a>
+      <a href="{{ url_for('calendar') }}" class="{{ 'active' if request.path == '/calendar' }}">My Availibility</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'active' if request.path == '/contact' }}">Contact</a>
+    </div>
+<body>
+<p.secone>
+   <form action = "/contactInput">
+      <input type="radio" id="interior" name="jobtype" value="Interior">
+      <label for="interior">Interior</label><br>
+      <input type="radio" id="exterior" name="jobtype" value="Exterior">
+      <label for="exterior">Exterior</label><br>
+      <input type="radio" id="both" name="jobtype" value="Interior and Exterior">
+      <label for="both">Interior and Exterior</label><br>
+      <input type="text" id="email" name="email" placeholder="Email"><br>
+      <input type="text" id="phone" name="phone" placeholder="Phone"><br>
+      <input type="submit" value="Send!">
+   </form>
+</p.secone>
+</body>
+</html>

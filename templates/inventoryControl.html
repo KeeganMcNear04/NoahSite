@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Placeholder</title>
+   <link href="{{ url_for('static', filename='styles/invcont.css')}} " rel ="stylesheet" />
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Filename</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Type</th>
+        </tr>
+        {% for item in inventoryList %}
+        <tr>
+            <td>
+                <img src="{{ url_for('static', filename='inventoryphotos/' + item[2]) }}" alt="item" style="width:120px; height:auto; display:block; border:1px solid red;">
+            </td>
+            <td>{{ item[1] }}</td>
+            <td>{{ item[3] }}</td>
+            <td>{{ item[4] }}</td>
+            <td>{{ item[5] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <form method="POST" enctype="multipart/form-data"  action = "/addItem">
+        <input type="text" id="name" name="name" placeholder="Item Name"><br>
+        <input type="text" id="price" name="price" placeholder="Price"><br>
+        <input type="text" id="quantity" name="quantity" placeholder="Quantity"><br>
+        <input type="radio" id="print" name="type" value="Print">
+        <label for="print">Print</label><br>
+        <input type="radio" id="original" name="type" value="Original">
+        <label for="original">Original</label><br>
+        <input type="file" id = "file" name="file">
+        <input type="submit" value="Add To Inventory">
+    </form>
+</body>
+</html>
