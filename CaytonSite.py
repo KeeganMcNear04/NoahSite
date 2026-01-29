@@ -1,8 +1,16 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session, render_template_string
 from waitress import serve
+import uuid
 from emailhandler import *
 from imagehandler import *
 from databasehandler import *
+
+
+def get_guest():
+   if "guest_id" not in session:
+      session["guest_id"] = str(uuid.uuid4())
+      session["cart"] = {}
+
 
 #this is where the flask routes go. <Insert some snide comment about reading comprehension>
 app = Flask(__name__)
@@ -12,6 +20,8 @@ app.secret_key = "artkey"
 #This is the homepage. All of the following routes are tied to the html template in the templates folder
 @app.route('/index')
 def index():
+   get_guest()
+   cart = session.get("cart", {})
    imagenames = assembleGallery('static/styleimages')
    return render_template('index.html',imagenames = imagenames, foldername='../static/styleimages/')
 
@@ -49,6 +59,8 @@ def admin():
 def calendar():
    return render_template('calendar.html')
 
+#These control uploading items to the database
+
 @app.route('/inventoryControl')
 def inventoryControl():
    inventoryList = viewAllInventory()
@@ -69,6 +81,20 @@ def addItem():
       print("no photo")
    handleInventoryInput(itemName,itemPhoto,itemPrice,itemQuantity, itemType)
    return redirect(url_for('inventoryControl'))
+
+#Ecommerce Control
+
+@app.route("/add-to-cart", methods=["POST"])
+def add_to_cart():
+   get_guest()
+
+   product_id = request.form["product_id"]
+   cart = session.get("cart", {})
+
+   cart[product_id] = cart.get(product_id, 0) + 1
+   session["cart"] = cart
+
+   return redirect(url_for("index"))
 
 
 #This part makes it go. If you don't know how to let people connect by directing them to this host machine's external portforwarded ipv4 followed by the portforward :#, I dont know how you got in here
