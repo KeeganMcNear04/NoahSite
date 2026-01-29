@@ -7,9 +7,10 @@
    <link href="{{ url_for('static', filename='styles/contactstyle.css')}} " rel ="stylesheet" />
 </head>
    <div class="topnav">
-      <a href="{{ url_for('index') }}" class="{{ 'active' if request.path == '/' }}">Home</a>
+      <a href="{{ url_for('index') }}" class="{{ 'active' if request.path == '/index' }}">Home</a>
       <a href="{{ url_for('originalgallery') }}" class="{{ 'active' if request.path == '/originalgallery' }}">Original Gallery</a>
       <a href="{{ url_for('printgallery') }}" class="{{ 'active' if request.path == '/printgallery' }}">Print Gallery</a>
+      <a href="{{ url_for('checkout') }}" class="{{ 'active' if request.path == '/checkout' }}">Checkout</a>
       <a href="{{ url_for('calendar') }}" class="{{ 'active' if request.path == '/calendar' }}">My Availibility</a>
       <a href="{{ url_for('contact') }}" class="{{ 'active' if request.path == '/contact' }}">Contact</a>
     </div>

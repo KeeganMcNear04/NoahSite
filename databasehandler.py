@@ -106,3 +106,78 @@ def grabType(itemType):
     return results
 
 
+def searchItem(itemDetails):
+    itemID = itemDetails[0]
+    print(itemID)
+    conn = sqlite3.connect('inventoryDatabase.db')
+    cursor = conn.cursor()
+    sql_query = '''
+    SELECT * FROM inventory
+    WHERE id = ?
+    '''
+    cursor.execute(sql_query, (itemID,))
+    result = cursor.fetchone()
+    conn.close()
+    return(result)
+    
+    
+def decItem(itemID, quantity):
+    conn = sqlite3.connect('inventoryDatabase.db')
+    cursor = conn.cursor()
+    cursor.execute("SELECT quantity FROM inventory WHERE id = ?", (itemID,))
+    row = cursor.fetchone()
+    if not row:
+        conn.close()
+        return False
+    current_qty = row[0]
+    if current_qty < quantity:
+        conn.close()
+        return False
+    new_qty = current_qty - quantity
+    cursor.execute("UPDATE inventory SET quantity = ? WHERE id = ?", (new_qty, itemID))
+    conn.commit()
+    conn.close()
+    return(True)
+
+
+def get_inventory_qty(item_id):
+    """Return current quantity of a product in the database."""
+    conn = sqlite3.connect("inventoryDatabase.db")
+    cursor = conn.cursor()
+    cursor.execute("SELECT quantity FROM inventory WHERE id = ?", (item_id,))
+    row = cursor.fetchone()
+    conn.close()
+    if row:
+        return row[0]
+    return 0
+    
+def DBvalidate_cart(cart):
+    """
+    Check that all items in the cart are available in stock.
+    Returns a dict of items that are valid.
+    """
+    valid_cart = {}
+    for product_id_str, qty in cart.items():
+        product_id = int(product_id_str)
+        available_qty = get_inventory_qty(product_id)
+        if available_qty >= qty:
+            valid_cart[product_id_str] = qty
+    return valid_cart
+
+def decrement_inventory(cart):
+    """
+    Decrement the quantity of each item in the database.
+    """
+    conn = sqlite3.connect("inventoryDatabase.db")
+    cursor = conn.cursor()
+    for product_id_str, qty in cart.items():
+        product_id = int(product_id_str)
+        cursor.execute("SELECT quantity FROM inventory WHERE id = ?", (product_id,))
+        row = cursor.fetchone()
+        if row:
+            new_qty = max(row[0] - qty, 0)
+            cursor.execute("UPDATE inventory SET quantity = ? WHERE id = ?", (new_qty, product_id))
+    conn.commit()
+    conn.close()
+
+

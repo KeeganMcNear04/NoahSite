@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Placeholder</title>
+   <link href="{{ url_for('static', filename='styles/invcont.css')}} " rel ="stylesheet" />
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Filename</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Type</th>
+            <th>Search</th>
+        </tr>
+        {% for item in inventoryList %}
+        <tr>
+            <td>
+                <img src="{{ url_for('static', filename='inventoryphotos/' + item[2]) }}" alt="item" style="width:120px; height:auto; display:block; border:1px solid red;">
+            </td>
+            <td>{{ item[1] }}</td>
+            <td>{{ item[3] }}</td>
+            <td>{{ item[4] }}</td>
+            <td>{{ item[5] }}</td>
+            <td> 
+                <form method="post" action="/lookup">
+                    <input type="hidden" name="id" value="{{ item[0] }}">
+                    <input type="hidden" name="name" value="{{ item[1] }}">
+                    <input type="hidden" name="image" value="{{ item[2] }}">
+                    <input type="hidden" name="price" value="{{ item[3] }}">
+                    <input type="hidden" name="qty" value="{{ item[4] }}">
+                    <input type="hidden" name="type" value="{{ item[5] }}">
+                    <button type="submit">Lookup</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

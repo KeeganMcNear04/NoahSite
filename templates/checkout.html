@@ -1,0 +1,37 @@
+<h2>Checkout</h2>
+   <div class="topnav">
+      <a href="{{ url_for('index') }}" class="{{ 'active' if request.path == '/index' }}">Home</a>
+      <a href="{{ url_for('originalgallery') }}" class="{{ 'active' if request.path == '/originalgallery' }}">Original Gallery</a>
+      <a href="{{ url_for('printgallery') }}" class="{{ 'active' if request.path == '/printgallery' }}">Print Gallery</a>
+      <a href="{{ url_for('checkout') }}" class="{{ 'active' if request.path == '/checkout' }}">Checkout</a>
+      <a href="{{ url_for('calendar') }}" class="{{ 'active' if request.path == '/calendar' }}">My Availibility</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'active' if request.path == '/contact' }}">Contact</a>
+    </div>
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+    </tr>
+    {% for item in items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>${{ "%.2f"|format(item.price) }}</td>
+        <td>{{ item.qty }}</td>
+        <td>${{ "%.2f"|format(item.price * item.qty) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<p>Total: ${{ "%.2f"|format(total) }}</p>
+
+<h3>Payment Details</h3>
+<form method="post" action="{{ url_for('process_checkout') }}">
+    <label>Card Number:</label>
+    <input type="text" name="card_number" required><br>
+    <label>Expiry Date:</label>
+    <input type="text" name="expiry" required><br>
+    <label>CVV:</label>
+    <input type="text" name="cvv" required><br>
+    <button type="submit">Pay Now</button>
+</form>
